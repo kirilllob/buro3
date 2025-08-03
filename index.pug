@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Сайт на Pug
+    link(rel="stylesheet", href="../css/style.css")
+  body 
+    - var games=[{title: "Red Dead Redemption 2", realeaseDate: "26 октября 2018",image: "img/ReadDead.jpeg"},{ title: "Grand Theft Auto V", realeaseDate: "17 сентября 2013 года",image: "img/GTA5.jpeg"},{ title: "Portal 2", realeaseDate: "18 апреля 2011 года",image: "img/portal2.webp"},{ title: "Fallout 4", realeaseDate: "10 ноября 2015 года",image: "img/fallout4.jpg"},{ title: "Half-Life 2", realeaseDate: "16 ноября 2004 года",image: "img/HL2.jpeg"},{ title: "Метро 2033", realeaseDate: "16 марта 2010 года",image: "img/METRO.jpg"},{ title: "Cyberpunk 2077", realeaseDate: "10 декабря 2020 года",image: "img/CP2077.jpeg"}]
+    .container
+      h1.title игры
+      p.text текст про игры
+      ul.grid
+        each game in games
+          li.grid__item
+            article.card
+                a.card__image(href="")
+                  img(src=`../${game.image}`)
+                h2.card__title 
+                  a(href="")= game.title
+                span.card__date= "дата выхода: " + game.realeaseDate
